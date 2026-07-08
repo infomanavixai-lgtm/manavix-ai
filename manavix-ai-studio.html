@@ -20,7 +20,6 @@
   ::selection{background:rgba(139,92,255,.35)}
   :focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
   button{font-family:var(--fb);cursor:pointer}
-  textarea,input{font-family:var(--fb)}
   .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
   .aurora span{position:absolute;border-radius:50%;filter:blur(110px);opacity:.4}
   .aurora .a1{width:440px;height:440px;top:-120px;left:-80px;background:#6C3CFF}
@@ -39,8 +38,9 @@
   .tool:hover{background:var(--panel);color:var(--text)}
   .tool.on{background:var(--panel);color:var(--text);border-color:var(--border)}
   .tool.on .ti{color:var(--cyan)}
-  .aside-foot{border-top:1px solid var(--border);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-  .keychip{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);cursor:pointer;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--panel);transition:.2s}
+  .tool .live{margin-left:auto;font-family:var(--fm);font-size:8.5px;letter-spacing:.05em;color:var(--green);border:1px solid color-mix(in srgb,var(--green) 40%,transparent);padding:1px 6px;border-radius:100px}
+  .aside-foot{border-top:1px solid var(--border);padding:12px 14px}
+  .keychip{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);cursor:pointer;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--panel);transition:.2s}
   .keychip:hover{border-color:var(--bhi)}
   .keychip .d{width:8px;height:8px;border-radius:50%;flex:none;background:var(--faint)}
   .keychip.ok .d{background:var(--green);box-shadow:0 0 8px var(--green)}
@@ -54,8 +54,9 @@
   .ib{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--dim);transition:.2s;flex:none}
   .ib:hover{color:var(--text);border-color:var(--bhi)}
   .hamb{display:none}
+  .stage{flex:1;overflow-y:auto;min-height:0}
 
-  .work{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px}
+  .work{padding:24px;display:flex;flex-direction:column;gap:16px}
   .io-label{font-size:13px;color:var(--dim);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
   .opts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:4px}
   select{background:var(--panel);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:var(--fb);font-size:13.5px;padding:9px 12px;outline:none;cursor:pointer}
@@ -69,7 +70,6 @@
   .btn-ghost{background:var(--panel);border:1px solid var(--border);color:var(--text)}
   .btn-ghost:hover{border-color:var(--bhi)}
   .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-
   .out{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;min-height:80px;white-space:pre-wrap;font-size:14.5px;line-height:1.7;color:var(--text)}
   .out.empty{color:var(--faint);display:flex;align-items:center;gap:10px}
   .spin{width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--cyan);border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
@@ -77,6 +77,47 @@
   .copy{font-size:12px;color:var(--dim);border:1px solid var(--border);background:var(--panel);border-radius:8px;padding:5px 10px;display:inline-flex;gap:6px;align-items:center}
   .copy:hover{border-color:var(--bhi);color:var(--text)}
   .err-box{color:var(--red);font-size:13.5px;border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--red) 8%,transparent)}
+
+  /* invoice tool */
+  .drop{border:2px dashed var(--border);border-radius:16px;background:var(--panel);padding:34px 24px;text-align:center;transition:.2s;cursor:pointer}
+  .drop.drag{border-color:var(--violet);background:var(--panel2)}
+  .drop .di{width:48px;height:48px;border-radius:14px;background:var(--panel2);border:1px solid var(--border);display:grid;place-items:center;color:var(--cyan);margin:0 auto 14px}
+  .drop h4{font-family:var(--fd);font-weight:600;font-size:16px;margin-bottom:5px}
+  .drop p{color:var(--dim);font-size:13.5px}
+  .flist{display:flex;flex-direction:column;gap:8px}
+  .fitem{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid var(--border);border-radius:11px;background:var(--panel);font-size:13.5px}
+  .fitem .fx{margin-left:auto;color:var(--faint);cursor:pointer}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+  th{text-align:left;font-family:var(--fm);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);font-weight:400;padding:12px;background:var(--panel2);position:sticky;top:0}
+  td{padding:11px 12px;border-top:1px solid var(--border);vertical-align:top}
+  tr:hover td{background:var(--panel2)}
+  .cell-file{font-weight:500;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cell-total{font-weight:600;color:var(--text)}
+
+  /* google-automation info view */
+  .ginfo{padding:24px;max-width:760px}
+  .gcard{border:1px solid var(--border);border-radius:18px;background:var(--panel);padding:26px}
+  .gbadge{display:inline-flex;align-items:center;gap:7px;font-family:var(--fm);font-size:11px;color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);padding:5px 11px;border-radius:100px;margin-bottom:16px}
+  .gcard h2{font-family:var(--fd);font-weight:600;font-size:24px;margin-bottom:8px}
+  .gcard .lead{color:var(--dim);font-size:15px;margin-bottom:20px;line-height:1.6}
+  .glist{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+  .glist .g{display:flex;gap:12px;font-size:14px}
+  .glist .gk{width:24px;height:24px;border-radius:7px;background:var(--panel2);border:1px solid var(--border);display:grid;place-items:center;color:var(--cyan);flex:none}
+  .gnote{font-size:13px;color:var(--faint);border-left:2px solid var(--violet);padding-left:14px;line-height:1.6}
+
+  .home{padding:34px 26px}
+  .home h2{font-family:var(--fd);font-weight:600;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin-bottom:8px}
+  .home .sub{color:var(--dim);font-size:16px;margin-bottom:26px;max-width:60ch}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .hcard{border:1px solid var(--border);border-radius:16px;background:var(--panel);padding:20px;cursor:pointer;transition:.2s;position:relative}
+  .hcard:hover{border-color:var(--bhi);background:var(--panel2);transform:translateY(-3px)}
+  .hcard .hi{width:42px;height:42px;border-radius:11px;background:var(--panel2);border:1px solid var(--border);display:grid;place-items:center;color:var(--cyan);margin-bottom:14px}
+  .hcard h3{font-family:var(--fd);font-weight:600;font-size:16px;margin-bottom:6px}
+  .hcard p{color:var(--dim);font-size:13.5px;line-height:1.5}
+  .hcard .live{position:absolute;top:16px;right:16px;font-family:var(--fm);font-size:9px;color:var(--green);border:1px solid color-mix(in srgb,var(--green) 40%,transparent);padding:2px 7px;border-radius:100px}
+  .contact{margin-top:32px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(160deg,rgba(139,92,255,.1),transparent);padding:22px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+  .contact b{font-family:var(--fd);font-weight:600}.contact a{font-weight:500}
 
   /* chat */
   .chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:24px}
@@ -87,30 +128,13 @@
   .chatbar input{flex:1;background:var(--panel);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:14.5px;padding:13px 16px;outline:none}
   .chatbar input:focus{border-color:var(--violet)}
 
-  /* home */
-  .home{padding:34px 26px;overflow-y:auto}
-  .home h2{font-family:var(--fd);font-weight:600;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin-bottom:8px}
-  .home .sub{color:var(--dim);font-size:16px;margin-bottom:26px;max-width:60ch}
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-  .hcard{border:1px solid var(--border);border-radius:16px;background:var(--panel);padding:20px;cursor:pointer;transition:.2s}
-  .hcard:hover{border-color:var(--bhi);background:var(--panel2);transform:translateY(-3px)}
-  .hcard .hi{width:42px;height:42px;border-radius:11px;background:var(--panel2);border:1px solid var(--border);display:grid;place-items:center;color:var(--cyan);margin-bottom:14px}
-  .hcard h3{font-family:var(--fd);font-weight:600;font-size:16px;margin-bottom:6px}
-  .hcard p{color:var(--dim);font-size:13.5px;line-height:1.5}
-  .contact{margin-top:32px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(160deg,rgba(139,92,255,.1),transparent);padding:22px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
-  .contact b{font-family:var(--fd);font-weight:600}
-  .contact a{font-weight:500}
-
-  /* key modal */
   .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none;align-items:center;justify-content:center;padding:20px}
   .overlay.show{display:flex}
   .modal{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:30px;width:100%;max-width:460px}
   .modal h3{font-family:var(--fd);font-weight:600;font-size:20px;margin-bottom:6px}
   .modal p{color:var(--dim);font-size:14px;margin-bottom:18px;line-height:1.6}
   .modal input{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:11px;color:var(--text);font-size:14px;padding:12px 14px;outline:none;margin-bottom:14px}
-  .modal input:focus{border-color:var(--violet)}
   .note{font-size:12px;color:var(--faint);margin-top:14px;line-height:1.5}
-
   .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px 20px;font-size:14px;z-index:50;opacity:0;transition:.3s;box-shadow:0 12px 40px rgba(0,0,0,.3)}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -118,8 +142,7 @@
     .app{grid-template-columns:1fr}
     aside{position:fixed;left:0;top:0;width:280px;z-index:30;transform:translateX(-100%);transition:transform .25s}
     aside.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.5)}
-    .hamb{display:grid}
-    .msg{max-width:90%}
+    .hamb{display:grid}.msg{max-width:90%}
   }
 </style>
 </head>
@@ -136,9 +159,7 @@
   <aside id="aside">
     <div class="aside-top brand"><svg class="mk"><use href="#mark"/></svg>Manavix<span style="color:var(--dim);font-weight:400">&nbsp;Studio</span></div>
     <div class="tool-scroll" id="tool-list"></div>
-    <div class="aside-foot">
-      <div class="keychip" id="keychip" onclick="openKey()"><span class="d"></span><span id="keychip-txt">Connect AI key</span></div>
-    </div>
+    <div class="aside-foot"><div class="keychip" id="keychip" onclick="openKey()"><span class="d"></span><span id="keychip-txt">Connect AI key</span></div></div>
   </aside>
 
   <main>
@@ -150,8 +171,7 @@
       </div>
       <button class="ib" id="theme" aria-label="Toggle theme"><svg id="ti" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     </div>
-
-    <div id="stage"></div>
+    <div class="stage" id="stage"></div>
   </main>
 </div>
 
@@ -161,7 +181,7 @@
     <p>Manavix Studio runs on Google Gemini's free API. Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and paste it below.</p>
     <input id="key-input" placeholder="AIza…" />
     <div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveKey()">Save &amp; connect</button><button class="btn btn-ghost" onclick="closeKey()">Cancel</button></div>
-    <div class="note">🔒 Your key is stored only in your browser (this device). For a public product with many users, move the key to a backend — never ship a shared key in front-end code.</div>
+    <div class="note">🔒 Stored only in your browser. For a public product, move the key to a backend.</div>
   </div>
 </div>
 
@@ -169,7 +189,7 @@
 
 <script>
 (function(){
-  var store=(function(){ try{ var t='__mvx';localStorage.setItem(t,'1');localStorage.removeItem(t);return localStorage; }catch(e){ var m={};return {getItem:function(k){return k in m?m[k]:null;},setItem:function(k,v){m[k]=v;},removeItem:function(k){delete m[k];}}; } })();
+  var store=(function(){try{var t='__mvx';localStorage.setItem(t,'1');localStorage.removeItem(t);return localStorage;}catch(e){var m={};return{getItem:function(k){return k in m?m[k]:null;},setItem:function(k,v){m[k]=v;},removeItem:function(k){delete m[k];}};}})();
   var root=document.documentElement, ti=document.getElementById('ti'), sun=ti.innerHTML;
   var moon='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
   document.getElementById('theme').addEventListener('click',function(){var d=root.getAttribute('data-theme')==='dark';root.setAttribute('data-theme',d?'light':'dark');ti.innerHTML=d?moon:sun;});
@@ -188,198 +208,232 @@
     sum:'<path d="M4 6h16M4 12h10M4 18h7"/>',
     bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>',
     code:'<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>',
-    bug:'<path d="M15 7a5 5 0 1 0 0 10M15 12h6M18 9l3 3-3 3"/>'
+    bug:'<path d="M15 7a5 5 0 1 0 0 10M15 12h6M18 9l3 3-3 3"/>',
+    inbox:'<path d="M4 4h16v16H4z"/><path d="M4 13h4l2 3h4l2-3h4"/>',
+    target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
   };
 
   var TOOLS=[
-    {id:'chat',group:'Assistant',name:'AI Chat',icon:I.chat,desc:'A general AI assistant for anything.',chat:true,
+    {id:'chat',group:'Assistant',name:'AI Chat',icon:I.chat,desc:'A general AI assistant for anything.',type:'chat',
       system:'You are Manavix AI, a helpful, sharp business assistant. Be concise, practical and friendly.'},
 
+    {id:'invoice',group:'Business Automations',name:'Invoice AI',icon:I.doc,desc:'Upload an invoice PDF/photo — AI extracts the data.',type:'invoice',live:true},
+    {id:'inbox',group:'Business Automations',name:'Inbox AI',icon:I.inbox,desc:'Auto-summarise & draft replies for your Gmail.',type:'google',
+      lead:'Inbox AI reads your Gmail, summarises each thread, categorises it, and drafts replies — automatically.',
+      points:['Summarise every email thread','Auto-label: Lead / Support / Invoice…','Draft a reply for each (you approve)','Runs every hour on its own']},
+    {id:'lead',group:'Business Automations',name:'Lead Autopilot',icon:I.target,desc:'Auto-qualify leads + draft outreach emails.',type:'google',
+      lead:'Lead Autopilot scores every new lead, writes a personalised outreach email as a draft, and alerts you on hot leads.',
+      points:['Score leads Hot / Warm / Cold','Write a personalised email per lead','Alert you the moment a hot lead lands','Logs everything to your sheet']},
+    {id:'sheet',group:'Business Automations',name:'Sheet AI Engine',icon:I.grid,desc:'Run any AI task on any Google Sheet column.',type:'google',
+      lead:'Sheet AI runs AI on every row of any column — score, reply, categorise, translate, or any custom task.',
+      points:['Pick a column, pick a task','AI fills every row','Score, reply, categorise, summarise…','“Custom task” automates anything']},
+
     {id:'email',group:'Writing',name:'Email Writer',icon:I.mail,desc:'Write a professional email from a few notes.',
-      system:'You are an expert business writer. Turn the notes into a clear, professional email with a subject line. Keep it warm and concise. Respect any [tone] directive.',
-      ph:'e.g. Ask the client for the pending invoice payment, politely but firmly. Deadline is Friday.',
+      system:'You are an expert business writer. Turn the notes into a clear, professional email with a subject line. Respect any [tone] directive.',
+      ph:'e.g. Ask the client for the pending invoice payment, politely but firmly. Deadline Friday.',
       opts:[{label:'Tone',choices:['Professional','Friendly','Firm','Apologetic','Persuasive']}]},
-
     {id:'reply',group:'Writing',name:'Reply Drafter',icon:I.reply,desc:'Paste an email; get a ready reply.',
-      system:'You draft replies to emails. Read the pasted email and write a professional reply that addresses every point. Do not invent facts; if info is missing, ask for it politely. Respect any [tone] directive.',
-      ph:'Paste the full email you received here…',
-      opts:[{label:'Tone',choices:['Professional','Friendly','Firm','Apologetic']}]},
-
+      system:'You draft replies to emails. Address every point. Do not invent facts. Respect any [tone] directive.',
+      ph:'Paste the full email you received here…',opts:[{label:'Tone',choices:['Professional','Friendly','Firm','Apologetic']}]},
     {id:'rewrite',group:'Writing',name:'Rewrite / Polish',icon:I.pen,desc:'Fix grammar and improve any text.',
-      system:'You are an editor. Rewrite the text to be clear, correct and well-phrased. Fix grammar and flow. Keep the original meaning and language. Return only the improved text. Respect any [style] directive.',
-      ph:'Paste the text you want polished…',
-      opts:[{label:'Style',choices:['Clearer','More formal','More casual','Shorter','More persuasive']}]},
-
+      system:'You are an editor. Rewrite clearly and correctly, keep meaning and language. Return only the improved text. Respect any [style] directive.',
+      ph:'Paste the text you want polished…',opts:[{label:'Style',choices:['Clearer','More formal','More casual','Shorter','More persuasive']}]},
     {id:'translate',group:'Writing',name:'Translator',icon:I.globe,desc:'Translate text into any language.',
-      system:'You are a professional translator. Translate the text into the [target] language accurately and naturally. Return only the translation.',
-      ph:'Paste text to translate…',
-      opts:[{label:'Target',choices:['Hindi','English','Spanish','French','German','Arabic','Japanese','Chinese']}]},
-
-    {id:'invoice',group:'Business',name:'Invoice / Doc Extractor',icon:I.doc,desc:'Pull structured data from any document text.',
-      system:'You extract structured data from documents. From the pasted text (invoice, receipt, order, etc.), extract key fields (vendor, date, invoice number, line items, subtotal, tax/GST, total, due date) and present them as a clean, labelled list. If a field is absent, write "—".',
-      ph:'Paste invoice / document text here…'},
+      system:'You are a professional translator. Translate into the [target] language accurately. Return only the translation.',
+      ph:'Paste text to translate…',opts:[{label:'Target',choices:['Hindi','English','Spanish','French','German','Arabic','Japanese','Chinese']}]},
 
     {id:'pitch',group:'Business',name:'Cold Email / Pitch',icon:I.rocket,desc:'Generate a sales cold email.',
-      system:'You are a top B2B sales copywriter. Write a short, high-converting cold email based on the offer described. Include a subject line, a strong hook, one clear value point, and a soft call to action. Avoid spammy language. Respect any [tone] directive.',
-      ph:'e.g. Selling AI automation to small accounting firms in Delhi. Saves 10 hrs/week on data entry.',
-      opts:[{label:'Tone',choices:['Confident','Friendly','Direct','Curious']}]},
+      system:'You are a top B2B sales copywriter. Write a short high-converting cold email with subject, hook, one value point, soft CTA. Respect any [tone] directive.',
+      ph:'e.g. Selling AI automation to small accounting firms. Saves 10 hrs/week.',opts:[{label:'Tone',choices:['Confident','Friendly','Direct','Curious']}]},
+    {id:'social',group:'Business',name:'Social Media Post',icon:I.share,desc:'Posts for LinkedIn, Instagram, X.',
+      system:'You are a social media expert. Write an engaging post for the [platform] with a hook and 3-5 hashtags.',
+      ph:'Topic, e.g. Launching Manavix AI — automation for small businesses.',opts:[{label:'Platform',choices:['LinkedIn','Instagram','X (Twitter)','Facebook']}]},
 
-    {id:'social',group:'Business',name:'Social Media Post',icon:I.share,desc:'Create posts for LinkedIn, Instagram, X.',
-      system:'You are a social media expert. Write an engaging post for the [platform] based on the topic. Match the platform style, add a hook, and 3-5 relevant hashtags. Keep it punchy.',
-      ph:'Topic, e.g. Launching Manavix AI — automation for small businesses.',
-      opts:[{label:'Platform',choices:['LinkedIn','Instagram','X (Twitter)','Facebook']}]},
-
-    {id:'meeting',group:'Productivity',name:'Meeting Notes → Actions',icon:I.check,desc:'Turn messy notes into clear action items.',
-      system:'You turn raw meeting notes into a clean summary. Output: a 2-3 line summary, then "Decisions", then "Action items" (each with an owner if mentioned and a due date if mentioned). Be concise.',
+    {id:'meeting',group:'Productivity',name:'Meeting Notes → Actions',icon:I.check,desc:'Messy notes → clear action items.',
+      system:'Turn raw meeting notes into: a 2-3 line summary, then "Decisions", then "Action items" (owner + due date if mentioned).',
       ph:'Paste raw meeting notes / transcript…'},
-
     {id:'summary',group:'Productivity',name:'Summarizer',icon:I.sum,desc:'Summarize long text in seconds.',
-      system:'You summarize text clearly. Give a short paragraph summary, then 3-5 key bullet points. Keep it faithful to the source. Respect any [length] directive.',
-      ph:'Paste the long text or article to summarize…',
-      opts:[{label:'Length',choices:['Short','Medium','Detailed']}]},
-
-    {id:'ideas',group:'Productivity',name:'Idea Brainstorm',icon:I.bulb,desc:'Get creative ideas on any topic.',
-      system:'You are a creative strategist. Brainstorm a numbered list of strong, non-obvious ideas for the request. Keep each idea one line with a short why.',
-      ph:'e.g. Marketing ideas for a new AI automation startup with a small budget.'},
+      system:'Summarise clearly: a short paragraph then 3-5 key bullets. Respect any [length] directive.',
+      ph:'Paste the long text to summarize…',opts:[{label:'Length',choices:['Short','Medium','Detailed']}]},
+    {id:'ideas',group:'Productivity',name:'Idea Brainstorm',icon:I.bulb,desc:'Creative ideas on any topic.',
+      system:'You are a creative strategist. Brainstorm a numbered list of strong, non-obvious ideas, one line each with a short why.',
+      ph:'e.g. Marketing ideas for a new AI startup with a small budget.'},
 
     {id:'explain',group:'Developer',name:'Code Explainer',icon:I.code,desc:'Explain any code in plain words.',
-      system:'You are a senior engineer and great teacher. Explain the pasted code clearly: what it does overall, then a short step-by-step. Note any bugs or improvements at the end. Keep it beginner-friendly.',
+      system:'You are a senior engineer and great teacher. Explain the code overall then step-by-step, note bugs/improvements. Beginner-friendly.',
       ph:'Paste code here…'},
-
-    {id:'devhelp',group:'Developer',name:'Code / Regex Helper',icon:I.bug,desc:'Get code, regex, or fixes from a description.',
-      system:'You are an expert programmer. Given the request, produce a correct, minimal solution (code or regex) with a one-line explanation. Use a fenced code block for code.',
-      ph:'e.g. A regex to validate Indian phone numbers, or a JS function to format currency in INR.'}
+    {id:'devhelp',group:'Developer',name:'Code / Regex Helper',icon:I.bug,desc:'Code, regex, or fixes from a description.',
+      system:'You are an expert programmer. Produce a correct minimal solution with a one-line explanation. Use a fenced code block for code.',
+      ph:'e.g. A regex for Indian phone numbers, or a JS INR currency formatter.'}
   ];
 
   var CONTACT='<div class="contact"><b>Questions?</b><span>Contact us —</span><a href="tel:+917505986239">📞 7505986239</a><a href="mailto:hemendrakumar916@gmail.com">✉ hemendrakumar916@gmail.com</a></div>';
 
-  /* render sidebar grouped */
+  /* sidebar */
   var list=document.getElementById('tool-list'); var lastG='';
   var home=document.createElement('div'); home.className='tool on'; home.id='tool-home';
-  home.innerHTML='<span class="ti">'+ic('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>')+'</span>All tools';
+  home.innerHTML='<span class="ti">'+ic(I.grid)+'</span>All tools';
   home.onclick=function(){renderHome();};
   list.appendChild(home);
   TOOLS.forEach(function(t){
-    if(t.group!==lastG){ var g=document.createElement('div'); g.className='grp'; g.textContent=t.group; list.appendChild(g); lastG=t.group; }
-    var el=document.createElement('div'); el.className='tool'; el.dataset.id=t.id;
-    el.innerHTML='<span class="ti">'+t.icon.replace('<svg','<svg')+'</span>'+t.name;
-    el.querySelector('.ti').innerHTML=ic(t.icon);
+    if(t.group!==lastG){var g=document.createElement('div');g.className='grp';g.textContent=t.group;list.appendChild(g);lastG=t.group;}
+    var el=document.createElement('div');el.className='tool';el.dataset.id=t.id;
+    el.innerHTML='<span class="ti">'+ic(t.icon)+'</span>'+t.name+(t.live?'<span class="live">LIVE</span>':'');
     el.onclick=function(){openTool(t.id);};
     list.appendChild(el);
   });
-
-  function setActive(id){
-    document.querySelectorAll('.tool').forEach(function(e){e.classList.remove('on');});
-    var el=id==='home'?document.getElementById('tool-home'):document.querySelector('.tool[data-id="'+id+'"]');
-    if(el)el.classList.add('on');
-  }
-  function setTop(icon,title,desc){
-    document.getElementById('top-ic').innerHTML=ic(icon);
-    document.getElementById('top-title').textContent=title;
-    document.getElementById('top-desc').textContent=desc;
-  }
-
+  function setActive(id){document.querySelectorAll('.tool').forEach(function(e){e.classList.remove('on');});var el=id==='home'?document.getElementById('tool-home'):document.querySelector('.tool[data-id="'+id+'"]');if(el)el.classList.add('on');}
+  function setTop(icon,title,desc){document.getElementById('top-ic').innerHTML=ic(icon);document.getElementById('top-title').textContent=title;document.getElementById('top-desc').textContent=desc;}
   var stage=document.getElementById('stage');
 
   function renderHome(){
-    setActive('home'); setTop('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>','Manavix AI Studio','Every AI tool your business needs, in one place.');
-    closeAside();
-    var cards=TOOLS.map(function(t){
-      return '<div class="hcard" data-id="'+t.id+'"><div class="hi">'+ic(t.icon)+'</div><h3>'+t.name+'</h3><p>'+t.desc+'</p></div>';
-    }).join('');
-    stage.innerHTML='<div class="home"><h2>Welcome to <span class="grad">Manavix AI Studio</span></h2><div class="sub">Pick a tool to get started. Every tool runs on real AI. Connect your free Gemini key once, then automate your writing, sales, docs, and more.</div><div class="cards">'+cards+'</div>'+CONTACT+'</div>';
+    setActive('home'); setTop(I.grid,'Manavix AI Studio','Every AI tool your business needs, in one place.'); closeAside();
+    var cards=TOOLS.map(function(t){return '<div class="hcard" data-id="'+t.id+'">'+(t.live?'<span class="live">LIVE</span>':'')+'<div class="hi">'+ic(t.icon)+'</div><h3>'+t.name+'</h3><p>'+t.desc+'</p></div>';}).join('');
+    stage.innerHTML='<div class="home"><h2>Welcome to <span class="grad">Manavix AI Studio</span></h2><div class="sub">Pick a tool to get started. Every AI tool runs on your connected key. Upload an invoice and watch it read itself — or explore business automations.</div><div class="cards">'+cards+'</div>'+CONTACT+'</div>';
     stage.querySelectorAll('.hcard').forEach(function(c){c.onclick=function(){openTool(c.dataset.id);};});
   }
 
   function openTool(id){
     var t=TOOLS.find(function(x){return x.id===id;});
     setActive(id); setTop(t.icon,t.name,t.desc); closeAside();
-    if(t.chat){ renderChat(t); return; }
-    var optsHtml='';
-    if(t.opts){ optsHtml='<div class="opts">'+t.opts.map(function(o,i){
-      return '<select id="opt-'+i+'" aria-label="'+o.label+'">'+o.choices.map(function(c){return '<option>'+c+'</option>';}).join('')+'</select>';
-    }).join('')+'</div>'; }
-    stage.innerHTML=
-      '<div class="work">'
+    if(t.type==='chat')return renderChat(t);
+    if(t.type==='invoice')return renderInvoice(t);
+    if(t.type==='google')return renderGoogle(t);
+    // generic text tool
+    var optsHtml=t.opts?('<div class="opts">'+t.opts.map(function(o,i){return '<select id="opt-'+i+'" aria-label="'+o.label+'">'+o.choices.map(function(c){return '<option>'+c+'</option>';}).join('')+'</select>';}).join('')+'</div>'):'';
+    stage.innerHTML='<div class="work">'
       +'<div><div class="io-label"><span>Input</span></div>'+optsHtml+'<textarea id="in" placeholder="'+(t.ph||'Type here…')+'"></textarea></div>'
       +'<div class="row"><button class="btn btn-primary" id="run">✨ Generate</button><button class="btn btn-ghost" id="clr">Clear</button></div>'
-      +'<div><div class="io-label"><span>Result</span><button class="copy" id="cp" style="display:none">Copy</button></div><div class="out empty" id="out">Result will appear here…</div></div>'
-      +'</div>';
+      +'<div><div class="io-label"><span>Result</span><button class="copy" id="cp" style="display:none">Copy</button></div><div class="out empty" id="out">Result will appear here…</div></div></div>';
     var runBtn=document.getElementById('run');
     document.getElementById('clr').onclick=function(){document.getElementById('in').value='';var o=document.getElementById('out');o.className='out empty';o.textContent='Result will appear here…';document.getElementById('cp').style.display='none';};
-    runBtn.onclick=function(){ runTool(t,runBtn); };
-    document.getElementById('cp').onclick=function(){ navigator.clipboard.writeText(document.getElementById('out').textContent); toast('Copied ✓'); };
+    runBtn.onclick=function(){runText(t,runBtn);};
+    document.getElementById('cp').onclick=function(){navigator.clipboard.writeText(document.getElementById('out').textContent);toast('Copied ✓');};
   }
 
-  async function runTool(t,btn){
-    if(!getKey()){ openKey(); return; }
-    var input=document.getElementById('in').value.trim();
-    if(!input){ toast('⚠ Please type something first'); return; }
-    var directives='';
-    if(t.opts){ directives=' '+t.opts.map(function(o,i){return '['+o.label.toLowerCase()+': '+document.getElementById('opt-'+i).value+']';}).join(' '); }
-    var out=document.getElementById('out'); out.className='out'; out.innerHTML='<span class="spin"></span>';
-    btn.disabled=true;
-    try{
-      var res=await callGemini(t.system, input+directives);
-      out.className='out'; out.textContent=res;
-      document.getElementById('cp').style.display='inline-flex';
-    }catch(err){
-      out.className='out'; out.innerHTML='<div class="err-box">'+escapeHtml(err.message)+'</div>';
-    }
+  async function runText(t,btn){
+    if(!getKey()){openKey();return;}
+    var input=document.getElementById('in').value.trim(); if(!input){toast('⚠ Please type something first');return;}
+    var directives=t.opts?(' '+t.opts.map(function(o,i){return '['+o.label.toLowerCase()+': '+document.getElementById('opt-'+i).value+']';}).join(' ')):'';
+    var out=document.getElementById('out'); out.className='out'; out.innerHTML='<span class="spin"></span>'; btn.disabled=true;
+    try{var res=await callGeminiChat(t.system,[{role:'user',parts:[{text:input+directives}]}]);out.className='out';out.textContent=res;document.getElementById('cp').style.display='inline-flex';}
+    catch(err){out.className='out';out.innerHTML='<div class="err-box">'+esc(err.message)+'</div>';}
     btn.disabled=false;
   }
 
-  /* chat view */
+  /* ===== INVOICE AI (real, in-browser) ===== */
+  var invFiles=[], invRows=[];
+  function renderInvoice(t){
+    invFiles=[]; invRows=[];
+    stage.innerHTML='<div class="work">'
+      +'<div class="drop" id="drop"><div class="di">'+ic(I.doc)+'</div><h4>Drop invoices here, or click to choose</h4><p>PDF, JPG or PNG · you can add several at once</p><input type="file" id="finput" accept="application/pdf,image/*" multiple style="display:none"></div>'
+      +'<div class="flist" id="flist"></div>'
+      +'<div class="row"><button class="btn btn-primary" id="extract">✨ Extract data</button><button class="btn btn-ghost" id="clr">Clear</button><button class="copy" id="csv" style="display:none">⬇ Download CSV</button></div>'
+      +'<div id="results"></div></div>';
+    var drop=document.getElementById('drop'), fin=document.getElementById('finput');
+    drop.onclick=function(){fin.click();};
+    fin.onchange=function(){addFiles(fin.files);};
+    ['dragover','dragenter'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('drag');});});
+    ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('drag');});});
+    drop.addEventListener('drop',function(ev){if(ev.dataTransfer&&ev.dataTransfer.files)addFiles(ev.dataTransfer.files);});
+    document.getElementById('extract').onclick=extractInvoices;
+    document.getElementById('clr').onclick=function(){renderInvoice(t);};
+    document.getElementById('csv').onclick=downloadCsv;
+  }
+  function addFiles(fileList){
+    for(var i=0;i<fileList.length;i++){var f=fileList[i];if(f.size>18*1024*1024){toast('⚠ "'+f.name+'" is too large (max ~18MB)');continue;}invFiles.push(f);}
+    renderFileList();
+  }
+  function renderFileList(){
+    var el=document.getElementById('flist');
+    el.innerHTML=invFiles.map(function(f,i){return '<div class="fitem">'+ic(I.doc)+'<span>'+esc(f.name)+'</span><span style="color:var(--faint);font-size:12px">'+(f.size/1024).toFixed(0)+' KB</span><span class="fx" data-i="'+i+'">✕</span></div>';}).join('');
+    el.querySelectorAll('.fx').forEach(function(x){x.onclick=function(){invFiles.splice(+x.dataset.i,1);renderFileList();};});
+  }
+  function fileToB64(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var s=''+r.result;res(s.substring(s.indexOf(',')+1));};r.onerror=function(){rej(new Error('Could not read file'));};r.readAsDataURL(file);});}
+
+  var INV_COLS=['File','Vendor','Invoice #','Date','Due','Currency','Subtotal','Tax/GST','Total','Items'];
+  async function extractInvoices(){
+    if(!getKey()){openKey();return;}
+    if(!invFiles.length){toast('⚠ Add at least one invoice file');return;}
+    var btn=document.getElementById('extract'); btn.disabled=true;
+    var res=document.getElementById('results'); invRows=[];
+    res.innerHTML='<div class="tbl-wrap"><table><thead><tr>'+INV_COLS.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody id="tbody"></tbody></table></div>';
+    var tbody=document.getElementById('tbody');
+    for(var i=0;i<invFiles.length;i++){
+      var f=invFiles[i];
+      var tr=document.createElement('tr'); tr.innerHTML='<td class="cell-file">'+esc(f.name)+'</td><td colspan="9"><span class="spin"></span> reading…</td>'; tbody.appendChild(tr);
+      try{
+        var mime=f.type||'application/pdf'; var b64=await fileToB64(f);
+        var d=await callInvoice(mime,b64);
+        var row=[f.name,d.vendor||'—',d.invoice_number||'—',d.date||'—',d.due_date||'—',d.currency||'—',d.subtotal||'—',d.tax_gst||'—',d.total||'—',d.items||'—'];
+        invRows.push(row);
+        tr.innerHTML='<td class="cell-file">'+esc(f.name)+'</td>'+row.slice(1).map(function(v,j){return '<td class="'+(INV_COLS[j+1]==='Total'?'cell-total':'')+'">'+esc(v)+'</td>';}).join('');
+      }catch(err){
+        tr.innerHTML='<td class="cell-file">'+esc(f.name)+'</td><td colspan="9"><span style="color:var(--red)">⚠ '+esc(err.message)+'</span></td>';
+      }
+    }
+    if(invRows.length)document.getElementById('csv').style.display='inline-flex';
+    btn.disabled=false; toast('✓ Done reading '+invRows.length+' invoice(s)');
+  }
+  async function callInvoice(mime,b64){
+    var sys='You read invoices, bills and receipts and extract structured data. Respond ONLY with strict JSON: {"vendor":"","invoice_number":"","date":"","due_date":"","currency":"","subtotal":"","tax_gst":"","total":"","items":"short comma-separated line items"}. Use "—" for missing fields. Keep numbers as shown.';
+    var url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+    var res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':getKey()},
+      body:JSON.stringify({system_instruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:'Extract this invoice as JSON.'},{inline_data:{mime_type:(mime==='image/jpg'?'image/jpeg':mime),data:b64}}]}],generationConfig:{maxOutputTokens:900,temperature:0.1,responseMimeType:'application/json'}})});
+    if(!res.ok){var t=await res.text();if(res.status===400)throw new Error('File too large/unreadable');if(res.status===403)throw new Error('Key rejected');throw new Error('API '+res.status);}
+    var data=await res.json();var c=data.candidates&&data.candidates[0];if(!c||!c.content||!c.content.parts)throw new Error('No data (blocked)');
+    var raw=c.content.parts.map(function(p){return p.text||'';}).join('').trim().replace(/```json/gi,'').replace(/```/g,'').trim();
+    var s=raw.indexOf('{'),e=raw.lastIndexOf('}');if(s!==-1&&e!==-1)raw=raw.substring(s,e+1);return JSON.parse(raw);
+  }
+  function downloadCsv(){
+    var rows=[INV_COLS].concat(invRows);
+    var csv=rows.map(function(r){return r.map(function(v){return '"'+(''+v).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+    var blob=new Blob([csv],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='manavix-invoices.csv';a.click();toast('CSV downloaded');
+  }
+
+  /* ===== Google-connected automation info ===== */
+  function renderGoogle(t){
+    var pts=t.points.map(function(p){return '<div class="g"><div class="gk">'+ic('<path d="M20 6L9 17l-5-5"/>')+'</div><div>'+p+'</div></div>';}).join('');
+    stage.innerHTML='<div class="ginfo"><div class="gcard">'
+      +'<div class="gbadge">🔗 Connects to your Google account</div>'
+      +'<h2>'+t.name+'</h2><div class="lead">'+t.lead+'</div>'
+      +'<div class="glist">'+pts+'</div>'
+      +'<div class="row"><button class="btn btn-primary" onclick="toast(\'Google sign-in unlocks this — activate the backend to go live.\')">🔓 Connect Google to activate</button></div>'
+      +'<div class="gnote" style="margin-top:20px">Available right now as a Google&nbsp;Sheets add-on (runs on Apps Script, free). The one-click in-app version turns on once the Supabase backend is connected — that\'s the next build step.</div>'
+      +'</div></div>';
+  }
+
+  /* ===== chat ===== */
   var chatMsgs=[];
   function renderChat(t){
     chatMsgs=[];
     stage.innerHTML='<div class="chat" id="chat"></div><div class="chatbar"><input id="cin" placeholder="Ask Manavix AI anything…" /><button class="btn btn-primary" id="csend" style="padding:13px 20px">Send</button></div>';
-    var box=document.getElementById('chat');
-    box.innerHTML='<div class="msg a">Hi! I\'m Manavix AI. Ask me anything — business, writing, ideas, code. What can I help with?</div>';
-    function send(){
-      var inp=document.getElementById('cin'); var text=inp.value.trim(); if(!text)return;
-      if(!getKey()){ openKey(); return; }
-      inp.value='';
-      addMsg(box,'u',text); chatMsgs.push({role:'user',parts:[{text:text}]});
-      var loading=addMsg(box,'a','…'); loading.innerHTML='<span class="spin"></span>';
-      callGeminiChat(t.system,chatMsgs).then(function(r){
-        loading.textContent=r; chatMsgs.push({role:'model',parts:[{text:r}]}); box.scrollTop=box.scrollHeight;
-      }).catch(function(e){ loading.innerHTML='<div class="err-box">'+escapeHtml(e.message)+'</div>'; });
-      box.scrollTop=box.scrollHeight;
-    }
+    var box=document.getElementById('chat'); box.innerHTML='<div class="msg a">Hi! I\'m Manavix AI. Ask me anything — business, writing, ideas, code.</div>';
+    function send(){var inp=document.getElementById('cin');var text=inp.value.trim();if(!text)return;if(!getKey()){openKey();return;}inp.value='';addMsg(box,'u',text);chatMsgs.push({role:'user',parts:[{text:text}]});var l=addMsg(box,'a','');l.innerHTML='<span class="spin"></span>';callGeminiChat(t.system,chatMsgs).then(function(r){l.textContent=r;chatMsgs.push({role:'model',parts:[{text:r}]});box.scrollTop=box.scrollHeight;}).catch(function(e){l.innerHTML='<div class="err-box">'+esc(e.message)+'</div>';});}
     document.getElementById('csend').onclick=send;
     document.getElementById('cin').addEventListener('keydown',function(e){if(e.key==='Enter')send();});
     document.getElementById('cin').focus();
   }
   function addMsg(box,cls,text){var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;}
 
-  /* Gemini calls */
-  var EP='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
-  async function callGemini(system,user){
-    return callGeminiChat(system,[{role:'user',parts:[{text:user}]}]);
-  }
+  /* ===== Gemini text ===== */
   async function callGeminiChat(system,contents){
-    var key=getKey(); if(!key) throw new Error('Connect your AI key first.');
-    var res=await fetch(EP,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
-      body:JSON.stringify({system_instruction:{parts:[{text:system}]},contents:contents,generationConfig:{maxOutputTokens:1400,temperature:0.6}})});
-    if(!res.ok){ var t=await res.text(); if(res.status===400||res.status===403)throw new Error('Key rejected ('+res.status+'). Check your Gemini key at aistudio.google.com/apikey.'); throw new Error('API error '+res.status+': '+t.slice(0,200)); }
-    var data=await res.json();
-    var c=data.candidates&&data.candidates[0];
-    if(!c||!c.content||!c.content.parts) throw new Error('No response (content may have been blocked). Try rephrasing.');
+    var key=getKey(); if(!key)throw new Error('Connect your AI key first.');
+    var res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({system_instruction:{parts:[{text:system}]},contents:contents,generationConfig:{maxOutputTokens:1400,temperature:0.6}})});
+    if(!res.ok){var t=await res.text();if(res.status===400||res.status===403)throw new Error('Key rejected ('+res.status+'). Check your Gemini key.');throw new Error('API error '+res.status);}
+    var data=await res.json();var c=data.candidates&&data.candidates[0];if(!c||!c.content||!c.content.parts)throw new Error('No response (may be blocked). Try rephrasing.');
     return c.content.parts.map(function(p){return p.text||'';}).join('').trim()||'(empty response)';
   }
 
-  /* key mgmt */
+  /* key + misc */
   function getKey(){return store.getItem('manavix_gemini_key')||'';}
   window.openKey=function(){document.getElementById('key-input').value=getKey();document.getElementById('key-overlay').classList.add('show');document.getElementById('key-input').focus();};
   window.closeKey=function(){document.getElementById('key-overlay').classList.remove('show');};
-  window.saveKey=function(){var k=document.getElementById('key-input').value.trim(); if(k.length<10){toast('⚠ That key looks too short');return;} store.setItem('manavix_gemini_key',k); refreshKeyChip(); closeKey(); toast('AI connected ✓');};
-  function refreshKeyChip(){var ok=!!getKey();var c=document.getElementById('keychip');c.classList.toggle('ok',ok);document.getElementById('keychip-txt').textContent=ok?'AI connected':'Connect AI key';}
-
-  /* misc */
-  var tEl=document.getElementById('toast'),tTo;
-  window.toast=function(m){tEl.textContent=m;tEl.classList.add('show');clearTimeout(tTo);tTo=setTimeout(function(){tEl.classList.remove('show');},2400);};
-  function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  window.saveKey=function(){var k=document.getElementById('key-input').value.trim();if(k.length<10){toast('⚠ That key looks too short');return;}store.setItem('manavix_gemini_key',k);refreshKeyChip();closeKey();toast('AI connected ✓');};
+  function refreshKeyChip(){var ok=!!getKey();document.getElementById('keychip').classList.toggle('ok',ok);document.getElementById('keychip-txt').textContent=ok?'AI connected':'Connect AI key';}
+  var tEl=document.getElementById('toast'),tTo; window.toast=function(m){tEl.textContent=m;tEl.classList.add('show');clearTimeout(tTo);tTo=setTimeout(function(){tEl.classList.remove('show');},2600);};
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   window.toggleAside=function(){document.getElementById('aside').classList.toggle('open');};
   function closeAside(){document.getElementById('aside').classList.remove('open');}
 
